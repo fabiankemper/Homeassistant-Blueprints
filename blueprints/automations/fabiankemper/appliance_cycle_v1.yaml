@@ -7,7 +7,8 @@ blueprint:
     * **Started:** power stays **above** the start threshold for some minutes → helper goes to *Running*.
     * **Finished:** power stays **below** the stop threshold for some minutes → helper goes to *Finished*
       and a notification with the runtime is sent.
-    * **Back to idle:** automatically after a configurable time in *Finished* (or on the next start).
+    * **Back to idle:** only manually, by tapping the dashboard card or with your own trigger (button, door
+      sensor, ...). A new cycle is also detected if the helper is still *Finished*.
     * **Optional:** notification when a cycle starts.
 
     Create one automation from this blueprint per appliance.
@@ -28,6 +29,9 @@ blueprint:
     **3. Tune the thresholds:** look at the power history of one full cycle. Washing machines often
     pause (soaking, rinsing) with almost 0 W. If you get a "finished" notification too early,
     increase the *Stop Delay*.
+
+    **4. Reset to idle:** add your own triggers in *Reset Triggers* below and / or let a dashboard card run
+    this automation on tap (action `automation.trigger`). Both only have an effect while the helper is *Finished*.
   domain: automation
   input:
     power_sensor:
@@ -67,6 +71,14 @@ blueprint:
       default: false
       selector:
         boolean: {}
+    reset_triggers:
+      name: Reset Triggers
+      description: >-
+        (Optional) Set the helper from "finished" back to "idle" when one of these fires, e.g. a
+        button press or the door of the machine being opened. Ignored in all other states.
+      default: []
+      selector:
+        trigger: {}
 
     thresholds_section:
       name: Thresholds
@@ -119,19 +131,6 @@ blueprint:
               step: 1
               unit_of_measurement: min
               mode: box
-        idle_timeout_hours:
-          name: Reset to idle after
-          description: >-
-            Set the helper back from "finished" to "idle" after this time. 0 = never
-            (it then only changes on the next start).
-          default: 4
-          selector:
-            number:
-              min: 0
-              max: 48
-              step: 1
-              unit_of_measurement: h
-              mode: box
 
     options_section:
       name: Helper Options
@@ -163,7 +162,6 @@ variables:
   name: !input appliance_name
   devices: !input notify_devices
   notify_start: !input notify_on_start
-  idle_timeout: !input idle_timeout_hours
   opt_idle: !input option_idle
   opt_running: !input option_running
   opt_finished: !input option_finished
@@ -181,12 +179,7 @@ triggers:
     for:
       minutes: !input stop_minutes
     id: finished
-  - trigger: state
-    entity_id: !input state_helper
-    to: !input option_finished
-    for:
-      hours: !input idle_timeout_hours
-    id: timeout
+  - triggers: !input reset_triggers
 
 actions:
   - choose:
@@ -235,12 +228,12 @@ actions:
             data:
               message: "{{ name }} ist fertig (Laufzeit {{ runtime | trim }})."
 
-      # Finished for a while: back to idle
+      # Any reset trigger or a manual run (automation.trigger, has no trigger id): back to idle
       - conditions:
-          - condition: trigger
-            id: timeout
           - condition: template
-            value_template: "{{ idle_timeout | int > 0 }}"
+            value_template: "{{ trigger.id | default('') not in ['started', 'finished'] }}"
+          - condition: template
+            value_template: "{{ states(helper) == opt_finished }}"
         sequence:
           - action: input_select.select_option
             target:

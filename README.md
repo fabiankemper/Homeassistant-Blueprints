@@ -2,6 +2,55 @@
 
 A collection of Home Assistant automation blueprints by Fabian Kemper.
 
+## Appliance cycle (washing machine, dryer, ...)
+
+`blueprints/automations/fabiankemper/appliance_cycle_v1.yaml` tracks an
+appliance by its power usage and sends a notification when it is finished.
+
+| Change | Triggered by |
+| --- | --- |
+| `Bereit` / `Fertig` → `Läuft` | Power above the start threshold (default: 10 W for 2 min) |
+| `Läuft` → `Fertig` | Power below the stop threshold (default: 5 W for 5 min), sends the notification |
+| `Fertig` → `Bereit` | **Manually only:** dashboard card, button, door sensor, ... |
+
+### Setup
+
+Repeat steps 2 to 5 for each appliance.
+
+1. Copy the blueprint to
+   `<config>/blueprints/automation/fabiankemper/` and reload the automations
+   (**Developer Tools → YAML → Automations**).
+2. Create a **Dropdown** helper (**Settings → Devices & Services → Helpers**),
+   e.g. `Waschmaschine Status`, with the options `Bereit`, `Läuft` and `Fertig`.
+3. Create an automation from the blueprint. Select the power sensor (in W, not
+   kWh), the helper and the devices to notify.
+4. Optional: add one or more **Reset Triggers**, e.g. a button press or the
+   door contact of the machine changing to open.
+5. Optional: add a dashboard card from `samples/` (needs
+   [Mushroom](https://github.com/piitaya/lovelace-mushroom)). Replace the helper,
+   the power sensor and the automation in `tap_action` with your own entity IDs.
+   Tapping the card then resets the status:
+
+   ```yaml
+   tap_action:
+     action: perform-action
+     perform_action: automation.trigger
+     target:
+       entity_id: automation.waschmaschine_status # your automation
+   ```
+
+### Notes
+
+- A reset only works while the status is `Fertig`. In any other state it is
+  ignored, including a door opened during the stop delay, just before `Fertig`.
+- Running the automation by hand (**Run actions**) does the same as tapping the
+  card.
+- If you forget the reset, the next cycle is still detected.
+- Don't use `started` or `finished` as the trigger ID of a reset trigger. The
+  blueprint uses them itself.
+- **Updating from the version with the automatic reset:** "Reset to idle after"
+  no longer exists. Without a reset trigger or the card's `tap_action`, the
+  status stays `Fertig` until the next cycle or until you change the helper.
 
 ## Themes
 
