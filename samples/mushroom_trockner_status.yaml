@@ -1,35 +1,29 @@
-# Mushroom cards (HACS) for the appliance_cycle_v1 blueprint.
-# Card with the status, the current power and a color / icon per state.
-#   Tap on the card: opens the details of the status helper
-#   Reset button:    "Fertig" -> "Bereit" (grey and without effect in other states)
+# Mushroom Template Card (HACS) for the appliance_cycle_v1 blueprint.
+# Shows the status, the current power and a color / icon per state.
+#   Tap:  "Fertig" -> "Bereit" (no effect in other states). A badge on the icon
+#         shows when a reset is possible.
+#   Hold: opens the details of the status helper
 # Replace the helper, the power sensor and the automation (created from the
 # blueprint) with your own entity IDs.
-type: vertical-stack
-cards:
-  - type: custom:mushroom-template-card
-    entity: input_select.trockner_status
-    primary: Trockner
-    secondary: >-
-      {{ states(entity) }} · {{ states('sensor.waschkeller_trockner_electric_consumption_w') | round(0) }} W
-    icon: >-
-      {% set s = states(entity) %}
-      {{ 'mdi:tumble-dryer' if s == 'Läuft'
-         else 'mdi:tumble-dryer-alert' if s == 'Fertig'
-         else 'mdi:tumble-dryer-off' }}
-    icon_color: >-
-      {% set s = states(entity) %}
-      {{ 'orange' if s == 'Läuft' else 'green' if s == 'Fertig' else 'grey' }}
-    tap_action:
-      action: more-info
-  - type: custom:mushroom-chips-card
-    chips:
-      - type: template
-        entity: input_select.trockner_status
-        icon: mdi:restart
-        icon_color: "{{ 'green' if is_state(entity, 'Fertig') else 'grey' }}"
-        content: Reset
-        tap_action:
-          action: perform-action
-          perform_action: automation.trigger
-          target:
-            entity_id: automation.trockner_status
+type: custom:mushroom-template-card
+entity: input_select.trockner_status
+primary: Trockner
+secondary: >-
+  {{ states(entity) }} · {{ states('sensor.waschkeller_trockner_electric_consumption_w') | round(0) }} W
+icon: >-
+  {% set s = states(entity) %}
+  {{ 'mdi:tumble-dryer' if s == 'Läuft'
+     else 'mdi:tumble-dryer-alert' if s == 'Fertig'
+     else 'mdi:tumble-dryer-off' }}
+icon_color: >-
+  {% set s = states(entity) %}
+  {{ 'orange' if s == 'Läuft' else 'green' if s == 'Fertig' else 'grey' }}
+badge_icon: "{{ 'mdi:restart' if is_state(entity, 'Fertig') }}"
+badge_color: green
+tap_action:
+  action: perform-action
+  perform_action: automation.trigger
+  target:
+    entity_id: automation.trockner_status
+hold_action:
+  action: more-info

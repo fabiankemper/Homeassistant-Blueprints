@@ -29,8 +29,9 @@ Repeat steps 2 to 5 for each appliance.
 5. Optional: add a dashboard card from `samples/` (needs
    [Mushroom](https://github.com/piitaya/lovelace-mushroom)). Replace the helper,
    the power sensor and the automation in `tap_action` with your own entity IDs.
-   The card shows the status and the current power, a tap opens the helper's
-   details. The **Reset** button resets the status:
+   The card shows the status and the current power. While the status is `Fertig`,
+   a badge appears on the icon and a tap resets the status. Holding the card opens
+   the helper's details:
 
    ```yaml
    tap_action:
@@ -44,13 +45,13 @@ Repeat steps 2 to 5 for each appliance.
 
 - A reset only works while the status is `Fertig`. In any other state it is
   ignored, including a door opened during the stop delay, just before `Fertig`.
-- Running the automation by hand (**Run actions**) does the same as the card's
-  **Reset** button.
+- Running the automation by hand (**Run actions**) does the same as tapping
+  the card.
 - If you forget the reset, the next cycle is still detected.
 - Don't use `started` or `finished` as the trigger ID of a reset trigger. The
   blueprint uses them itself.
 - **Updating from the version with the automatic reset:** "Reset to idle after"
-  no longer exists. Without a reset trigger or the card's **Reset** button, the
+  no longer exists. Without a reset trigger or a tap on the card, the
   status stays `Fertig` until the next cycle or until you change the helper.
 
 ## Themes
