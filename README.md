@@ -29,8 +29,8 @@ Repeat steps 2 to 5 for each appliance.
 5. Optional: add a dashboard card from `samples/` (needs
    [Mushroom](https://github.com/piitaya/lovelace-mushroom)). Replace the helper,
    the power sensor and the automation in `tap_action` with your own entity IDs.
-   The **status** button opens the helper's details, the **Reset** button resets
-   the status:
+   The card shows the status and the current power, a tap opens the helper's
+   details. The **Reset** button resets the status:
 
    ```yaml
    tap_action:

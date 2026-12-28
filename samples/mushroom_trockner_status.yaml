@@ -1,7 +1,7 @@
 # Mushroom cards (HACS) for the appliance_cycle_v1 blueprint.
-# Card with the current power and a color / icon per state, below it two buttons:
-#   Status: opens the details of the status helper
-#   Reset:  "Fertig" -> "Bereit" (grey and without effect in other states)
+# Card with the status, the current power and a color / icon per state.
+#   Tap on the card: opens the details of the status helper
+#   Reset button:    "Fertig" -> "Bereit" (grey and without effect in other states)
 # Replace the helper, the power sensor and the automation (created from the
 # blueprint) with your own entity IDs.
 type: vertical-stack
@@ -10,7 +10,7 @@ cards:
     entity: input_select.trockner_status
     primary: Trockner
     secondary: >-
-      {{ states('sensor.waschkeller_trockner_electric_consumption_w') | round(0) }} W
+      {{ states(entity) }} · {{ states('sensor.waschkeller_trockner_electric_consumption_w') | round(0) }} W
     icon: >-
       {% set s = states(entity) %}
       {{ 'mdi:tumble-dryer' if s == 'Läuft'
@@ -23,19 +23,6 @@ cards:
       action: more-info
   - type: custom:mushroom-chips-card
     chips:
-      - type: template
-        entity: input_select.trockner_status
-        icon: >-
-          {% set s = states(entity) %}
-          {{ 'mdi:play-circle' if s == 'Läuft'
-             else 'mdi:check-circle' if s == 'Fertig'
-             else 'mdi:circle-outline' }}
-        icon_color: >-
-          {% set s = states(entity) %}
-          {{ 'orange' if s == 'Läuft' else 'green' if s == 'Fertig' else 'grey' }}
-        content: "{{ states(entity) }}"
-        tap_action:
-          action: more-info
       - type: template
         entity: input_select.trockner_status
         icon: mdi:restart
