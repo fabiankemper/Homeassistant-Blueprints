@@ -27,23 +27,25 @@ Repeat steps 2 to 5 for each appliance.
 4. Optional: add one or more **Reset Triggers**, e.g. a button press or the
    door contact of the machine changing to open.
 5. Optional: add a dashboard card from `samples/` (needs
-   [Mushroom](https://github.com/piitaya/lovelace-mushroom)). Replace the helper,
-   the power sensor and the automation in `tap_action` with your own entity IDs.
+   [Mushroom](https://github.com/piitaya/lovelace-mushroom)). Replace the helper
+   (used 4 times) and the power sensor with your own entity IDs.
    The card shows the status and the current power, a tap opens the helper's
-   details. The **Reset** button next to it resets the status. It is green while
-   the status is `Fertig`, otherwise grey and without effect:
+   details. The **Reset** button next to it sets the helper back to `Bereit`. It is
+   only visible while the status is `Fertig`:
 
    ```yaml
    tap_action:
      action: perform-action
-     perform_action: automation.trigger
+     perform_action: input_select.select_option
      target:
-       entity_id: automation.waschmaschine_status # your automation
+       entity_id: input_select.waschmaschine_status # your helper
+     data:
+       option: Bereit
    ```
 
 ### Notes
 
-- A reset only works while the status is `Fertig`. In any other state it is
+- A reset through the automation only works while the status is `Fertig`. In any other state it is
   ignored, including a door opened during the stop delay, just before `Fertig`.
 - Running the automation by hand (**Run actions**) does the same as the card's
   **Reset** button.

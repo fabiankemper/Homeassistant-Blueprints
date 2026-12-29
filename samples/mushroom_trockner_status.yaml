@@ -1,9 +1,8 @@
 # Mushroom cards (HACS) for the appliance_cycle_v1 blueprint.
 # Card with the status, the current power and a color / icon per state.
 #   Tap on the card: opens the details of the status helper
-#   Reset button:    "Fertig" -> "Bereit" (grey and without effect in other states)
-# Replace the helper (used twice), the power sensor and the automation (created
-# from the blueprint) with your own entity IDs.
+#   Reset button:    "Fertig" -> "Bereit" (only visible while the status is "Fertig")
+# Replace the helper (used 4 times) and the power sensor with your own entity IDs.
 type: horizontal-stack
 cards:
   - type: custom:mushroom-template-card
@@ -25,9 +24,15 @@ cards:
     entity: input_select.trockner_status
     primary: Reset
     icon: mdi:restart
-    icon_color: "{{ 'green' if is_state(entity, 'Fertig') else 'grey' }}"
+    icon_color: green
+    visibility:
+      - condition: state
+        entity: input_select.trockner_status
+        state: Fertig
     tap_action:
       action: perform-action
-      perform_action: automation.trigger
+      perform_action: input_select.select_option
       target:
-        entity_id: automation.trockner_status
+        entity_id: input_select.trockner_status
+      data:
+        option: Bereit
