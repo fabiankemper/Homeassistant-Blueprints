@@ -4,7 +4,7 @@
 # Replace the helper (used 3 times) with your own entity ID.
 type: custom:mushroom-template-card
 entity: input_select.trockner_status
-primary: Reset
+primary: Trockner ausgeräumt
 icon: mdi:restart
 icon_color: green
 visibility:

@@ -31,8 +31,9 @@ Repeat steps 2 to 5 for each appliance.
    its own **Manual** card and replace the entity IDs with your own:
    - `mushroom_*_status.yaml` shows the status and the current power. A tap opens
      the helper's details.
-   - `mushroom_*_reset.yaml` is the **Reset** button. It is only visible while the
-     status is `Fertig` and sets the helper back to `Bereit`:
+   - `mushroom_*_reset.yaml` is the reset button, e.g. **Waschmaschine ausgeräumt**.
+     It is only visible while the status is `Fertig` and sets the helper back to
+     `Bereit`:
 
    ```yaml
    tap_action:
@@ -50,12 +51,12 @@ Repeat steps 2 to 5 for each appliance.
   other state it is ignored, including a door opened during the stop delay, just
   before `Fertig`.
 - Running the automation by hand (**Run actions**) does the same as the
-  **Reset** button.
+  reset button.
 - If you forget the reset, the next cycle is still detected.
 - Don't use `started` or `finished` as the trigger ID of a reset trigger. The
   blueprint uses them itself.
 - **Updating from the version with the automatic reset:** "Reset to idle after"
-  no longer exists. Without a reset trigger or the **Reset** button, the
+  no longer exists. Without a reset trigger or the reset button, the
   status stays `Fertig` until the next cycle or until you change the helper.
 
 ## Themes
