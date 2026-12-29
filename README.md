@@ -32,8 +32,9 @@ Repeat steps 2 to 5 for each appliance.
    - `mushroom_*_status.yaml` shows the status and the current power. A tap opens
      the helper's details.
    - `mushroom_*_reset.yaml` is the reset button, e.g. **Waschmaschine ausgeräumt**.
-     It is only visible while the status is `Fertig` and sets the helper back to
-     `Bereit`:
+     It sets the helper back to `Bereit`. It is green while the status is `Fertig`,
+     grey while `Bereit` and hidden while `Läuft`, so that a tap can't interrupt
+     the tracking of a running cycle:
 
    ```yaml
    tap_action:
