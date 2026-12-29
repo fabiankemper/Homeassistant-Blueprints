@@ -1,0 +1,20 @@
+# Mushroom card (HACS) for the appliance_cycle_v1 blueprint.
+# Reset button: "Fertig" -> "Bereit". Only visible while the status is "Fertig".
+# Goes with the status card in mushroom_waschmaschine_status.yaml.
+# Replace the helper (used 3 times) with your own entity ID.
+type: custom:mushroom-template-card
+entity: input_select.waschmaschine_status
+primary: Reset
+icon: mdi:restart
+icon_color: green
+visibility:
+  - condition: state
+    entity: input_select.waschmaschine_status
+    state: Fertig
+tap_action:
+  action: perform-action
+  perform_action: input_select.select_option
+  target:
+    entity_id: input_select.waschmaschine_status
+  data:
+    option: Bereit

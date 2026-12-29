@@ -26,12 +26,13 @@ Repeat steps 2 to 5 for each appliance.
    kWh), the helper and the devices to notify.
 4. Optional: add one or more **Reset Triggers**, e.g. a button press or the
    door contact of the machine changing to open.
-5. Optional: add a dashboard card from `samples/` (needs
-   [Mushroom](https://github.com/piitaya/lovelace-mushroom)). Replace the helper
-   (used 4 times) and the power sensor with your own entity IDs.
-   The card shows the status and the current power, a tap opens the helper's
-   details. The **Reset** button next to it sets the helper back to `Bereit`. It is
-   only visible while the status is `Fertig`:
+5. Optional: add the two dashboard cards from `samples/` (needs
+   [Mushroom](https://github.com/piitaya/lovelace-mushroom)). Paste each file into
+   its own **Manual** card and replace the entity IDs with your own:
+   - `mushroom_*_status.yaml` shows the status and the current power. A tap opens
+     the helper's details.
+   - `mushroom_*_reset.yaml` is the **Reset** button. It is only visible while the
+     status is `Fertig` and sets the helper back to `Bereit`:
 
    ```yaml
    tap_action:
@@ -45,15 +46,16 @@ Repeat steps 2 to 5 for each appliance.
 
 ### Notes
 
-- A reset through the automation only works while the status is `Fertig`. In any other state it is
-  ignored, including a door opened during the stop delay, just before `Fertig`.
-- Running the automation by hand (**Run actions**) does the same as the card's
+- A reset through the automation only works while the status is `Fertig`. In any
+  other state it is ignored, including a door opened during the stop delay, just
+  before `Fertig`.
+- Running the automation by hand (**Run actions**) does the same as the
   **Reset** button.
 - If you forget the reset, the next cycle is still detected.
 - Don't use `started` or `finished` as the trigger ID of a reset trigger. The
   blueprint uses them itself.
 - **Updating from the version with the automatic reset:** "Reset to idle after"
-  no longer exists. Without a reset trigger or the card's **Reset** button, the
+  no longer exists. Without a reset trigger or the **Reset** button, the
   status stays `Fertig` until the next cycle or until you change the helper.
 
 ## Themes
